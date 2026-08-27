@@ -55,7 +55,7 @@ export function DrivingScreen(): React.JSX.Element {
           <Text style={styles.zoneTitle}>{MATAKANA_CORRIDOR.directionLabel}</Text>
           <View style={styles.row}>
             <Metric k="Average" v={view.avgLabel} />
-            <Metric k="Max avg to hold" v={view.targetLabel} />
+            <Metric k="Max avg" v={view.targetLabel} />
             <Metric k="Limit" v={view.limitLabel} />
           </View>
           <View style={[styles.statusPill, { backgroundColor: view.statusColor }]}>
@@ -76,8 +76,8 @@ export function DrivingScreen(): React.JSX.Element {
 function Metric({ k, v }: { k: string; v: string }): React.JSX.Element {
   return (
     <View style={styles.metric}>
-      <Text style={styles.metricK}>{k}</Text>
-      <Text style={styles.metricV}>{v}</Text>
+      <Text numberOfLines={1} style={styles.metricK}>{k}</Text>
+      <Text numberOfLines={1} style={styles.metricV}>{v}</Text>
     </View>
   );
 }
@@ -91,10 +91,10 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   zoneTitle: { color: theme.text, fontSize: 18, fontWeight: "700", marginBottom: 12 },
-  row: { flexDirection: "row", justifyContent: "space-between" },
-  metric: { flex: 1 },
-  metricK: { color: theme.muted, fontSize: 12, textTransform: "uppercase" },
-  metricV: { color: theme.text, fontSize: 24, fontWeight: "800" },
+  row: { flexDirection: "row", justifyContent: "space-between", gap: 8 },
+  metric: { flex: 1, minWidth: 0 },
+  metricK: { color: theme.muted, fontSize: 11, textTransform: "uppercase" },
+  metricV: { color: theme.text, fontSize: 22, fontWeight: "800" },
   statusPill: {
     alignSelf: "flex-start",
     borderRadius: 999,
