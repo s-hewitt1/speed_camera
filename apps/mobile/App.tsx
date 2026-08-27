@@ -1,6 +1,20 @@
 import React, { useState } from "react";
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, SafeAreaView, StyleSheet, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
+
+// Web-only reset: react-native-web needs the document root to fill the viewport
+// and clip horizontal overflow, otherwise flex rows (e.g. the tab bar) can
+// overflow and shift content off-screen.
+if (Platform.OS === "web" && typeof document !== "undefined") {
+  const id = "scnz-web-reset";
+  if (!document.getElementById(id)) {
+    const style = document.createElement("style");
+    style.id = id;
+    style.textContent =
+      "html,body,#root{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;}";
+    document.head.appendChild(style);
+  }
+}
 
 import { DrivingScreen } from "./src/screens/DrivingScreen";
 import { MapScreen } from "./src/screens/MapScreen";
@@ -46,7 +60,7 @@ export default function App(): React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: theme.bg },
+  root: { flex: 1, width: "100%", maxWidth: "100%", backgroundColor: theme.bg },
   content: { flex: 1 },
   tabBar: {
     flexDirection: "row",
