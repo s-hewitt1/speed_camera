@@ -10,6 +10,7 @@ apps/web/.astro/
 apps/web/dist/
 apps/mobile/.expo/
 apps/mobile/web-build/
+apps/mobile/dist/
 
 # Python
 backend/pipeline/.venv/
