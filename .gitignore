@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+apps/web/.astro/
+apps/web/dist/
+apps/mobile/.expo/
+apps/mobile/web-build/
+
+# Python
+backend/pipeline/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+backend/pipeline/dist/
+backend/pipeline/artifacts/*.sqlite
+backend/pipeline/artifacts/*.json.tmp
+
+# Env / secrets
+.env
+.env.local
+*.local
+
+# Editor / OS
+.DS_Store
+*.log
+
+# Test / coverage
+coverage/
+
+# Postgres (local supabase validation)
+backend/supabase/.pgdata/

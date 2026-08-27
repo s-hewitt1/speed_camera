@@ -1,0 +1,24 @@
+{
+  "name": "speed-camera-nz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Speed Camera NZ — average-speed-zone assistant (Phase 1, static-only, iOS-first).",
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm --filter @speed-camera-nz/core build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "test:core": "pnpm --filter @speed-camera-nz/core test",
+    "harness": "pnpm --filter @speed-camera-nz/core harness",
+    "web:dev": "pnpm --filter @speed-camera-nz/web dev",
+    "web:build": "pnpm --filter @speed-camera-nz/web build"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}
