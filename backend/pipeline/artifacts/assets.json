@@ -1,0 +1,169 @@
+{
+  "version": "2026.08.27.212112",
+  "attribution": "Contains data sourced from NZTA under CC BY 4.0.",
+  "assets": [
+    {
+      "id": "nzta-1001",
+      "type": "spot_camera",
+      "lng": 174.8,
+      "lat": -36.99,
+      "heading_deg": 180.0,
+      "road_name": "Great South Road",
+      "region": "Auckland",
+      "speed_limit_kmh": 60,
+      "attributes": {},
+      "source": "nzta",
+      "confidence": 1.0,
+      "is_active": true
+    },
+    {
+      "id": "nzta-1002",
+      "type": "red_light_camera",
+      "lng": 174.767,
+      "lat": -36.857,
+      "heading_deg": null,
+      "road_name": "Symonds Street",
+      "region": "Auckland",
+      "speed_limit_kmh": 50,
+      "attributes": {},
+      "source": "nzta",
+      "confidence": 1.0,
+      "is_active": true
+    },
+    {
+      "id": "nzta-1003",
+      "type": "avg_speed_zone",
+      "lng": 174.71,
+      "lat": -36.4,
+      "heading_deg": 1.0,
+      "road_name": "Matakana Road",
+      "region": "Auckland",
+      "speed_limit_kmh": 80,
+      "attributes": {},
+      "source": "nzta",
+      "confidence": 1.0,
+      "is_active": true
+    },
+    {
+      "id": "nzta-1004",
+      "type": "avg_speed_zone",
+      "lng": 174.71,
+      "lat": -36.356033,
+      "heading_deg": 1.0,
+      "road_name": "Matakana Road",
+      "region": "Auckland",
+      "speed_limit_kmh": null,
+      "attributes": {},
+      "source": "nzta",
+      "confidence": 1.0,
+      "is_active": true
+    },
+    {
+      "id": "nzta-1005",
+      "type": "spot_camera",
+      "lng": 175.75,
+      "lat": -39.28,
+      "heading_deg": 200.0,
+      "road_name": "Desert Road (SH1)",
+      "region": "Manawatu-Whanganui",
+      "speed_limit_kmh": 100,
+      "attributes": {},
+      "source": "nzta",
+      "confidence": 1.0,
+      "is_active": true
+    },
+    {
+      "id": "ev-EV-AKL-001",
+      "type": "ev_charger",
+      "lng": 174.7005,
+      "lat": -36.7215,
+      "heading_deg": null,
+      "road_name": "Z Albany",
+      "region": "Auckland",
+      "speed_limit_kmh": null,
+      "attributes": {
+        "connectors": [
+          "CCS",
+          "CHAdeMO",
+          "Type2"
+        ],
+        "kW": 50
+      },
+      "source": "ev_roam",
+      "confidence": 1.0,
+      "is_active": true
+    },
+    {
+      "id": "ev-EV-WKO-002",
+      "type": "ev_charger",
+      "lng": 175.7565,
+      "lat": -37.9805,
+      "heading_deg": null,
+      "road_name": "Tirau Hub",
+      "region": "Waikato",
+      "speed_limit_kmh": null,
+      "attributes": {
+        "connectors": [
+          "CCS",
+          "Type2"
+        ],
+        "kW": 150
+      },
+      "source": "ev_roam",
+      "confidence": 1.0,
+      "is_active": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "e000001",
+      "nzta_ref": "E000001",
+      "direction_label": "Warkworth \u2192 Matakana",
+      "road_name": "Matakana Road",
+      "region": "Auckland",
+      "entry_lng": 174.7100002,
+      "entry_lat": -36.3999998,
+      "exit_lng": 174.7099995,
+      "exit_lat": -36.3560332,
+      "heading_deg": 360.0,
+      "segments": [
+        {
+          "length_m": 4889.0,
+          "speed_limit_kmh": 80
+        }
+      ],
+      "total_length_m": 4889.0,
+      "weighted_limit_kmh": 80.0,
+      "is_enforcing": true,
+      "source": "gazette",
+      "is_active": true
+    },
+    {
+      "id": "e000002",
+      "nzta_ref": "E000002",
+      "direction_label": "Test multi-limit corridor",
+      "road_name": "Example Expressway",
+      "region": "Waikato",
+      "entry_lng": 175.2699993,
+      "entry_lat": -37.7454609,
+      "exit_lng": 175.270583,
+      "exit_lat": -37.7274266,
+      "heading_deg": 1.5,
+      "segments": [
+        {
+          "length_m": 1000.0,
+          "speed_limit_kmh": 100
+        },
+        {
+          "length_m": 1000.0,
+          "speed_limit_kmh": 50
+        }
+      ],
+      "total_length_m": 2000.0,
+      "weighted_limit_kmh": 66.6667,
+      "is_enforcing": false,
+      "source": "gazette",
+      "is_active": true
+    }
+  ]
+}
