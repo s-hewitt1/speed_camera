@@ -4,6 +4,13 @@
 # and runs PostGIS smoke queries. Used locally and in CI.
 set -euo pipefail
 
+# Ensure PostgreSQL + PostGIS are available (self-bootstrap on Debian/Ubuntu).
+if ! ls /usr/lib/postgresql/*/bin/initdb >/dev/null 2>&1; then
+  echo "==> PostgreSQL/PostGIS not found; installing via apt"
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq postgresql postgresql-postgis
+fi
+
 PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)}"
 MIGRATIONS_DIR="$(cd "$(dirname "$0")/../migrations" && pwd)"
 SEED_FILE="$(cd "$(dirname "$0")/.." && pwd)/seed.sql"
