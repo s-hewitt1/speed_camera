@@ -34,7 +34,9 @@ export default function App(): React.JSX.Element {
     return (
       <SafeAreaView style={styles.root}>
         <StatusBar style="light" />
-        <Onboarding onDone={() => setOnboarded(true)} />
+        <View style={styles.frame}>
+          <Onboarding onDone={() => setOnboarded(true)} />
+        </View>
       </SafeAreaView>
     );
   }
@@ -42,25 +44,44 @@ export default function App(): React.JSX.Element {
   return (
     <SafeAreaView style={styles.root}>
       <StatusBar style="light" />
-      <View style={styles.content}>
-        {tab === "Driving" && <DrivingScreen />}
-        {tab === "Map" && <MapScreen />}
-        {tab === "Log" && <LogScreen />}
-        {tab === "Info" && <InfoScreen />}
-      </View>
-      <View style={styles.tabBar}>
-        {TABS.map((t) => (
-          <Pressable key={t} style={styles.tab} onPress={() => setTab(t)}>
-            <Text style={[styles.tabText, tab === t && styles.tabTextActive]}>{t}</Text>
-          </Pressable>
-        ))}
+      <View style={styles.frame}>
+        <View style={styles.content}>
+          {tab === "Driving" && <DrivingScreen />}
+          {tab === "Map" && <MapScreen />}
+          {tab === "Log" && <LogScreen />}
+          {tab === "Info" && <InfoScreen />}
+        </View>
+        <View style={styles.tabBar}>
+          {TABS.map((t) => (
+            <Pressable key={t} style={styles.tab} onPress={() => setTab(t)}>
+              <Text style={[styles.tabText, tab === t && styles.tabTextActive]}>{t}</Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
     </SafeAreaView>
   );
 }
 
+// On web, centre the app in a phone-width frame so it can never overflow the
+// browser viewport; on native it simply fills the screen.
+const isWeb = Platform.OS === "web";
+
 const styles = StyleSheet.create({
-  root: { flex: 1, width: "100%", maxWidth: "100%", backgroundColor: theme.bg },
+  root: {
+    flex: 1,
+    width: "100%",
+    maxWidth: "100%",
+    backgroundColor: theme.bg,
+    alignItems: isWeb ? "center" : "stretch",
+    overflow: "hidden",
+  },
+  frame: {
+    flex: 1,
+    width: "100%",
+    maxWidth: isWeb ? 440 : "100%",
+    overflow: "hidden",
+  },
   content: { flex: 1 },
   tabBar: {
     flexDirection: "row",
