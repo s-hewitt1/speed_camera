@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  MATAKANA_CORRIDOR,
+  evaluateAvgSpeed,
+  roundTo,
+} from "@speed-camera-nz/core";
+
+// Demonstrate the shared core running in the web build: an in-progress pass of
+// the Matakana golden corridor, coaching the driver to ease off.
+const easeOff = evaluateAvgSpeed(
+  MATAKANA_CORRIDOR,
+  { tSec: 120, distanceM: 3000, speedMps: 25, horizontalAccuracyM: 6 },
+  { baseBufferKmh: 3 },
+);
+
+const weighted = roundTo(MATAKANA_CORRIDOR.weightedLimitKmh, 0);
+const maxAvg = easeOff.maxAvgRemainingKmh ? roundTo(easeOff.maxAvgRemainingKmh, 0) : null;
+---
+<Base
+  description="The average-speed-zone assistant that tells you, live, the max average you can still hold to stay legal — plus every fixed and red-light camera in NZ."
+>
+  <section class="hero">
+    <span class="badge">Phase 1 · iOS · static-only · near-zero running cost</span>
+    <h1>Know the exact average speed you can still hold.</h1>
+    <p class="lead">
+      Point-to-point camera zones measure your <strong>average</strong> speed, not your
+      speedo. Speed Camera NZ does the maths live and tells you the fastest average you
+      can safely hold for the rest of the zone — and warns you honestly when it isn't sure.
+    </p>
+  </section>
+
+  <section class="demo" aria-label="Live average-speed engine demo">
+    <h2 style="margin-top:0">Live from the shared engine</h2>
+    <p style="color:var(--muted); margin-top:4px">
+      {MATAKANA_CORRIDOR.directionLabel} · {MATAKANA_CORRIDOR.totalLengthM} m ·
+      weighted limit {weighted} km/h. Example: 3.0 km in at an 80 km/h+ pace.
+    </p>
+    <div class="row" style="margin-top:16px">
+      <div class="metric">
+        <div class="k">Status</div>
+        <div class="v"><span class={`status ${easeOff.status}`}>{easeOff.status.replace("_", " ")}</span></div>
+      </div>
+      <div class="metric">
+        <div class="k">Average so far</div>
+        <div class="v">{roundTo(easeOff.avgSpeedKmh ?? 0, 0)}<small style="font-size:16px"> km/h</small></div>
+      </div>
+      <div class="metric">
+        <div class="k">Max avg you can hold</div>
+        <div class="v">{maxAvg}<small style="font-size:16px"> km/h</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>Average-speed coaching</h3>
+      <p>The live "max average you can still hold" figure Waze and Google Maps don't provide.</p>
+    </div>
+    <div class="card">
+      <h3>Every fixed &amp; red-light camera</h3>
+      <p>Nationwide static camera layer from NZTA, direction-filtered voice alerts.</p>
+    </div>
+    <div class="card">
+      <h3>Honest by design</h3>
+      <p>User-set safety buffer, and a clear warning instead of a false-precise number when GPS is poor.</p>
+    </div>
+    <div class="card">
+      <h3>Works offline, no tile fees</h3>
+      <p>Self-hosted PMTiles basemap and an on-device asset mirror — true offline, near-zero OPEX.</p>
+    </div>
+  </section>
+</Base>

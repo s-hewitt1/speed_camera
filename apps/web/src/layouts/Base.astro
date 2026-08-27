@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+import { PRODUCT } from "@speed-camera-nz/core";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} — ${PRODUCT.displayName}` : PRODUCT.displayName;
+---
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <header class="nav">
+      <div class="brand">Speed Camera <span>NZ</span></div>
+      <nav class="links">
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer>
+      <div class="container">
+        <p>
+          © {new Date().getFullYear()} {PRODUCT.operatorLegalName}. {PRODUCT.displayName}
+          is a driver aid, not a guarantee against infringement. Always obey posted limits.
+        </p>
+        <p>{PRODUCT.attribution} Basemap © OpenStreetMap contributors.</p>
+      </div>
+    </footer>
+  </body>
+</html>

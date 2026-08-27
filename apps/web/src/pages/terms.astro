@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { PRODUCT } from "@speed-camera-nz/core";
+import Attribution from "../components/Attribution.astro";
+---
+<Base title="Terms & Disclaimer" description="Speed Camera NZ terms of use and driver-aid disclaimer.">
+  <article class="legal">
+    <h1>Terms &amp; Disclaimer</h1>
+
+    <div class="disclaimer">
+      {PRODUCT.displayName} is a <strong>driver aid, not a guarantee</strong>. It does not
+      guarantee you will avoid an infringement. Always obey posted speed limits and drive
+      to the conditions. You are solely responsible for your driving.
+    </div>
+
+    <h2>Use of the app</h2>
+    <p>
+      Do not interact with the app while driving beyond glanceable, voice-first prompts.
+      Average-speed figures rely on GPS accuracy; when confidence is low the app shows a
+      warning rather than a precise number.
+    </p>
+
+    <h2>Data sources</h2>
+    <p>Camera and corridor data derive from public NZTA sources. Errors or omissions may occur.</p>
+    <Attribution />
+  </article>
+</Base>

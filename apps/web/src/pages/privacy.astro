@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import { PRODUCT } from "@speed-camera-nz/core";
+---
+<Base title="Privacy Policy" description="How Speed Camera NZ handles your data (NZ Privacy Act 2020).">
+  <article class="legal">
+    <h1>Privacy Policy</h1>
+    <p>
+      This is a Phase-1 draft for review before launch. {PRODUCT.operatorLegalName}, an
+      individual sole developer, is the accountable party under the New Zealand Privacy
+      Act 2020 until any future transfer to a company.
+    </p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Precise location</strong> — used only on-device to calculate speed, average-speed compliance and nearby-camera alerts.</li>
+      <li><strong>Trips</strong> — stored on your device by default and never uploaded unless you explicitly opt in.</li>
+      <li><strong>Anonymised telemetry</strong> — built but off by default; if enabled, only aggregated, de-identified data is sent.</li>
+    </ul>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not sell or share raw location traces.</li>
+      <li>We do not require an account. Identity is anonymous by default.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>You can delete your on-device data at any time and request access under IPP 6/7.</p>
+
+    <p style="color:var(--muted)">Contact: privacy@example.nz (placeholder — set in docs/SETUP.md).</p>
+  </article>
+</Base>
