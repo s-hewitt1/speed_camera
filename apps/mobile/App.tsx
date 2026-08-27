@@ -54,7 +54,12 @@ export default function App(): React.JSX.Element {
         <View style={styles.tabBar}>
           {TABS.map((t) => (
             <Pressable key={t} style={styles.tab} onPress={() => setTab(t)}>
-              <Text style={[styles.tabText, tab === t && styles.tabTextActive]}>{t}</Text>
+              <Text
+                numberOfLines={1}
+                style={[styles.tabText, tab === t && styles.tabTextActive]}
+              >
+                {t}
+              </Text>
             </Pressable>
           ))}
         </View>
@@ -89,7 +94,7 @@ const styles = StyleSheet.create({
     borderTopColor: "#222a44",
     backgroundColor: theme.panel,
   },
-  tab: { flex: 1, paddingVertical: 14, alignItems: "center" },
-  tabText: { color: theme.muted, fontWeight: "600" },
+  tab: { flex: 1, minWidth: 0, paddingVertical: 14, alignItems: "center" },
+  tabText: { color: theme.muted, fontWeight: "600", fontSize: 13 },
   tabTextActive: { color: theme.accent },
 });
