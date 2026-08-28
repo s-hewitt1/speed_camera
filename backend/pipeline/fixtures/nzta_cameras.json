@@ -1,0 +1,55 @@
+{
+  "_comment": "Emulates the NZTA nzta_cameras ArcGIS FeatureServer response (WGS84).",
+  "features": [
+    {
+      "attributes": {
+        "OBJECTID": 1001,
+        "CAMERA_TYPE": "Fixed Speed",
+        "ROAD_NAME": "Great South Road",
+        "REGION": "Auckland",
+        "HEADING": 180
+      },
+      "geometry": { "x": 174.8, "y": -36.99 }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 1002,
+        "CAMERA_TYPE": "Red Light",
+        "ROAD_NAME": "Symonds Street",
+        "REGION": "Auckland",
+        "HEADING": null
+      },
+      "geometry": { "x": 174.767, "y": -36.857 }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 1003,
+        "CAMERA_TYPE": "Point-to-Point",
+        "ROAD_NAME": "Matakana Road",
+        "REGION": "Auckland",
+        "HEADING": 1
+      },
+      "geometry": { "x": 174.71, "y": -36.4 }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 1004,
+        "CAMERA_TYPE": "Point-to-Point",
+        "ROAD_NAME": "Matakana Road",
+        "REGION": "Auckland",
+        "HEADING": 1
+      },
+      "geometry": { "x": 174.71, "y": -36.356033 }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 1005,
+        "CAMERA_TYPE": "Fixed Speed",
+        "ROAD_NAME": "Desert Road (SH1)",
+        "REGION": "Manawatu-Whanganui",
+        "HEADING": 200
+      },
+      "geometry": { "x": 175.75, "y": -39.28 }
+    }
+  ]
+}

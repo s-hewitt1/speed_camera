@@ -1,0 +1,34 @@
+{
+  "name": "@speed-camera-nz/mobile",
+  "version": "0.1.0",
+  "description": "Speed Camera NZ Expo app (Phase 1, iOS-first).",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "web": "expo start --web",
+    "web:export": "expo export --platform web --output-dir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.25.0",
+    "@expo/metro-runtime": "~4.0.1",
+    "@speed-camera-nz/core": "workspace:*",
+    "expo": "~52.0.0",
+    "expo-location": "~18.0.5",
+    "expo-speech": "~13.0.1",
+    "expo-status-bar": "~2.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-native": "0.76.6",
+    "react-native-web": "~0.19.13"
+  },
+  "devDependencies": {
+    "@types/react": "~18.3.12",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}

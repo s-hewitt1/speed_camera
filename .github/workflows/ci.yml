@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  js:
+    name: JS/TS (core, web, mobile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @speed-camera-nz/core build
+      - run: pnpm test
+      - run: pnpm --filter @speed-camera-nz/core harness
+      - run: pnpm --filter @speed-camera-nz/mobile typecheck
+      - run: pnpm --filter @speed-camera-nz/web build
+
+  pipeline:
+    name: Python pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Sync
+        working-directory: backend/pipeline
+        run: uv sync
+      - name: Lint
+        working-directory: backend/pipeline
+        run: uv run ruff check .
+      - name: Test
+        working-directory: backend/pipeline
+        run: uv run pytest -q
+      - name: Run pipeline
+        working-directory: backend/pipeline
+        run: uv run scnz-pipeline
+
+  migrations:
+    name: Supabase migrations (PostGIS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL + PostGIS
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql postgresql-postgis
+      - name: Validate migrations
+        run: backend/supabase/scripts/validate_migrations.sh

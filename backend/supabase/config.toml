@@ -1,0 +1,12 @@
+# Supabase local dev config (Phase 2 activation). `supabase start` uses this to
+# bring up Postgres + PostGIS and apply migrations/. The Phase-1 app never
+# connects here (LIVE_BACKEND_ENABLED=false).
+project_id = "speed-camera-nz"
+
+[db]
+port = 54322
+major_version = 15
+
+[api]
+port = 54321
+schemas = ["public"]

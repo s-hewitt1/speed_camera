@@ -1,0 +1,30 @@
+{
+  "_comment": "Emulates NZ Gazette point-to-point 'elements' notices. Endpoints are surveyed NZTM2000 (EPSG:2193). Distances/limits are surveyed authoritative values.",
+  "notices": [
+    {
+      "nzta_ref": "E000001",
+      "direction_label": "Warkworth \u2192 Matakana",
+      "road_name": "Matakana Road",
+      "region": "Auckland",
+      "entry_nztm": [1753343.0, 5970326.1],
+      "exit_nztm": [1753429.3, 5975203.6],
+      "segments": [{ "length_m": 4889, "speed_limit_kmh": 80 }],
+      "total_length_m": 4889,
+      "is_enforcing": true
+    },
+    {
+      "nzta_ref": "E000002",
+      "direction_label": "Test multi-limit corridor",
+      "road_name": "Example Expressway",
+      "region": "Waikato",
+      "entry_nztm": [1800000.0, 5820000.0],
+      "exit_nztm": [1800100.0, 5822000.0],
+      "segments": [
+        { "length_m": 1000, "speed_limit_kmh": 100 },
+        { "length_m": 1000, "speed_limit_kmh": 50 }
+      ],
+      "total_length_m": 2000,
+      "is_enforcing": false
+    }
+  ]
+}

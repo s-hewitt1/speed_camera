@@ -1,0 +1,27 @@
+/**
+ * Central, find-and-replaceable product identity + Phase-1 defaults.
+ * The display name / code identifier live here per Plan A §0.
+ */
+export const PRODUCT = {
+  displayName: "Speed Camera NZ",
+  codeIdentifier: "speed-camera-nz",
+  /** Individual sole developer is the accountable party until company transfer. */
+  operatorLegalName: "Samuel Hewitt",
+  region: "NZ",
+  attribution: "Contains data sourced from NZTA under CC BY 4.0.",
+} as const;
+
+/**
+ * Master flag for the live (Supabase) backend. Phase 1 ships static-only,
+ * so this defaults to false and the app makes no live backend calls.
+ */
+export const LIVE_BACKEND_ENABLED = false;
+
+/** User-selectable safety buffers (km/h under the limit). Default 3, never 0 silently. */
+export const SAFETY_BUFFERS_KMH = [0, 3, 5, 8] as const;
+export const DEFAULT_SAFETY_BUFFER_KMH = 3;
+
+/** Alert trigger distance bounds (metres) — Plan A §5. */
+export const ALERT_DISTANCE_MIN_M = 200;
+export const ALERT_DISTANCE_MAX_M = 2000;
+export const DEFAULT_ALERT_DISTANCE_M = 800;

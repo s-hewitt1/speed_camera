@@ -1,0 +1,20 @@
+{
+  "version": 8,
+  "name": "Speed Camera NZ Basemap",
+  "sources": {
+    "nz-osm": {
+      "type": "vector",
+      "url": "pmtiles://nz.pmtiles",
+      "attribution": "\u00a9 OpenStreetMap contributors"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#0b1020"
+      }
+    }
+  ]
+}

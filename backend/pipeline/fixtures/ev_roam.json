@@ -1,0 +1,21 @@
+{
+  "_comment": "Emulates the NZTA EV Roam charger API.",
+  "chargers": [
+    {
+      "id": "EV-AKL-001",
+      "name": "Z Albany",
+      "region": "Auckland",
+      "position": [174.7005, -36.7215],
+      "connectors": ["CCS", "CHAdeMO", "Type2"],
+      "max_kw": 50
+    },
+    {
+      "id": "EV-WKO-002",
+      "name": "Tirau Hub",
+      "region": "Waikato",
+      "position": [175.7565, -37.9805],
+      "connectors": ["CCS", "Type2"],
+      "max_kw": 150
+    }
+  ]
+}

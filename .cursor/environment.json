@@ -1,0 +1,10 @@
+{
+  "name": "Speed Camera NZ",
+  "install": "bash .cursor/install.sh",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "pnpm --filter @speed-camera-nz/web dev"
+    }
+  ]
+}

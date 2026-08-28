@@ -1,0 +1,28 @@
+name: Data pull
+
+# Weekly refresh of the static artifact (+ PMTiles publish in a later step).
+# Rare "pull halted" runs indicate a > 5% upstream change to sanity-check.
+on:
+  schedule:
+    - cron: "0 15 * * 0" # Sundays 15:00 UTC (~Mon NZ)
+  workflow_dispatch:
+
+jobs:
+  build-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Sync
+        working-directory: backend/pipeline
+        run: uv sync
+      - name: Run pipeline
+        working-directory: backend/pipeline
+        run: uv run scnz-pipeline
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-artifact
+          path: backend/pipeline/artifacts/
+      # TODO(phase-1 deploy): generate PMTiles with Planetiler and publish
+      # artifacts + nz.pmtiles to the CDN (Cloudflare R2 / GitHub Releases).
