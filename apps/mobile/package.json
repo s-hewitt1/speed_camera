@@ -18,12 +18,14 @@
     "@expo/metro-runtime": "~4.0.1",
     "@speed-camera-nz/core": "workspace:*",
     "expo": "~52.0.0",
+    "expo-dev-client": "~5.0.20",
     "expo-location": "~18.0.5",
     "expo-speech": "~13.0.1",
+    "expo-splash-screen": "~0.29.24",
     "expo-status-bar": "~2.0.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-native": "0.76.6",
+    "react-native": "0.76.9",
     "react-native-web": "~0.19.13"
   },
   "devDependencies": {

@@ -27,9 +27,15 @@ Set these in local `.env`, EAS secrets, and GitHub Actions secrets — never com
 Supabase / RevenueCat keys are Phase-2 only.
 
 ## 3. Build & submit iOS
+For the full step‑by‑step device/TestFlight runbook (human vs agent tasks), see
+**`docs/IOS_TESTING.md`**. In short:
 ```bash
-eas build --platform ios --profile production
-# TestFlight → App Store Connect listing → eas submit
+cd apps/mobile
+eas init                                          # link EAS project (sets projectId)
+eas device:create                                 # register your iPhone (dev build)
+eas build --platform ios --profile development    # on-device dev client
+# or, for testers:
+eas build --platform ios --profile production && eas submit --platform ios --profile production
 ```
 Ship JS fixes post-launch with `eas update` (also how the v1→v1.1 flag flip ships).
 
