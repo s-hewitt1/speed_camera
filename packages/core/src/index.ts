@@ -9,3 +9,4 @@ export * from "./alerts.js";
 export * from "./mapmatch.js";
 export * from "./replay/harness.js";
 export * from "./replay/traces.js";
+export * from "./artifact.js";
