@@ -22,6 +22,9 @@ NZTA / Gazette / NSLR / EV-Roam / OSM
         ▼
   versioned static artifact  ──►  free CDN  ──►  app local SQLite mirror
   (SQLite + JSON + PMTiles)
+        │
+        └── bundled in Phase 1 as apps/mobile/src/data/static-artifact.json
+
 
 packages/core (TS)  ──►  apps/mobile (Expo)   the engine is pure & headless;
                     └─►  apps/web (Astro)      the UI is a thin renderer.
