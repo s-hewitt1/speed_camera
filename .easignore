@@ -1,0 +1,11 @@
+# Uploaded from the git root (pnpm monorepo). Keep native + packages/core.
+**/.venv/**
+**/dist/**
+**/.expo/**
+**/.astro/**
+**/coverage/**
+**/.pgdata/**
+backend/pipeline/.venv/**
+backend/pipeline/snapshots/**
+docs/project_plan/**
+*.log

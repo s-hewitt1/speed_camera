@@ -12,7 +12,9 @@
     "web:export": "expo export --platform web --output-dir dist",
     "web:preview": "expo export --platform web --output-dir dist && python3 -m http.server 8081 --directory dist --bind 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eas-build-pre-install": "corepack enable && cd ../.. && pnpm install --frozen-lockfile",
+    "eas-build-post-install": "cd ../.. && pnpm --filter @speed-camera-nz/core build"
   },
   "dependencies": {
     "@babel/runtime": "^7.25.0",
