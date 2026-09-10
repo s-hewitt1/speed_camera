@@ -1,8 +1,9 @@
 # Deploy the Astro landing + privacy/terms to GitHub project Pages.
 # Live URL: https://s-hewitt1.github.io/speed_camera/
 #
-# One-time repo setting (human): Settings → Pages → Source = GitHub Actions.
-# This workflow cannot enable that toggle.
+# Tries to create the Pages site via configure-pages enablement: true.
+# If that API still 404s, the remaining human click is
+# Settings → Pages → Source = GitHub Actions.
 
 name: Deploy GitHub Pages
 
@@ -37,7 +38,12 @@ jobs:
       - run: pnpm --filter @speed-camera-nz/core build
       - run: pnpm --filter @speed-camera-nz/web build
       - run: node scripts/check-web-pages-paths.mjs
+      # enablement: true asks the API to create the Pages site if missing.
+      # If the org/repo still blocks that, the remaining click is
+      # Settings → Pages → Source = GitHub Actions (docs/SETUP.md).
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist
