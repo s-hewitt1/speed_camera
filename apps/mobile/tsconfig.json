@@ -3,7 +3,10 @@
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "lib": ["ESNext", "DOM"],
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
     "jsx": "react-jsx",
     "strict": true,
     "esModuleInterop": true,
@@ -11,7 +14,15 @@
     "resolveJsonModule": true,
     "allowJs": true,
     "noEmit": true,
-    "types": ["react"]
+    "types": [
+      "react"
+    ]
   },
-  "include": ["index.ts", "App.tsx", "app.config.ts", "src/**/*"]
+  "include": [
+    "index.ts",
+    "App.tsx",
+    "app.config.ts",
+    "src/**/*"
+  ],
+  "extends": "expo/tsconfig.base"
 }
