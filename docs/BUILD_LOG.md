@@ -16,7 +16,7 @@ made Info settings interactive; persisted onboarding; added `pnpm mobile:web` /
 | 3 | Replay harness passes all canned traces | 9 | `pnpm harness` 7/7 (golden, multi-limit, tunnel, parallel, over, joined-late, poor-signal) |
 | 4 | Python pipeline runs end-to-end with integrity checks + artifact | 8 | `uv run scnz-pipeline` + pytest; app bundles the published JSON |
 | 5 | Supabase migrations apply with PostGIS; app static-only | 8 | `validate_migrations.sh`; `LIVE_BACKEND_ENABLED=false`; no Supabase calls in app |
-| 6 | Mobile app builds & boots to four tabs + onboarding | 8 | Typecheck + view-model tests (driving nearby alerts, map filters, trip stats); react-native-web Driving/Map/Log/Info; MapLibre native deferred (see ASSUMPTIONS) |
+| 6 | Mobile app builds & boots to four tabs + onboarding | 8 | Typecheck + view-model tests (driving nearby alerts, map filters, trip stats); Astro + Expo web running; Driving/Map/Log/Info + onboarding exercised in browser |
 | 7 | Config/legal/docs generated | 9 | Previous files + `docs/PHASE1_STATUS.md`, local-run scripts, environment terminals for web + mobile-web |
 | 8 | No human-only action attempted; boundaries respected | 9 | No accounts/keys created; human steps listed in SETUP + PHASE1_STATUS + IOS_TESTING |
 
