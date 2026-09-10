@@ -2,6 +2,12 @@
 
 Running state log for the Phase-1 scaffold. Scores are evidence-based.
 
+## Iteration 3 — EAS + App Store pack (2026-09-10)
+
+Steps: completed `eas.json` (dev/preview/production/submit), `store.config.json`,
+`docs/APP_STORE.md`, `PUBLIC_SITE` placeholder (`speedcamera.nz`), privacy/terms
+finalize, `pnpm eas:login|init|ios:dev|submit` + `scripts/eas-first-ios.sh`.
+
 ## Iteration 2 — close remaining automated Phase-1 gaps (2026-09-10)
 
 Steps: parsed the pipeline static artifact in `packages/core`; wired it into the

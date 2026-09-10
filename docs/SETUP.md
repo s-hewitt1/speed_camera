@@ -1,64 +1,49 @@
-# Setup — human runbook (Phase 1, iOS-first)
+# Setup — essentials only (Phase 1)
 
-The AI builds the repo; this lists the steps only a human can do. Cross-reference
-`docs/PHASE1_STATUS.md` (done vs remaining) and `docs/project_plan/Plan B.md` for
-the full go-to-market runbook.
+Everything else in this repo is already automated. You only need the items in
+the REPLACE-ME list. Device detail: `docs/IOS_TESTING.md`. Store paste:
+`docs/APP_STORE.md`.
 
-## 0. Local development (already automated)
+## Local (no accounts)
 
 ```bash
-corepack enable
-pnpm install
+corepack enable && pnpm install
 pnpm --filter @speed-camera-nz/core build
-pnpm test
-pnpm harness
-pnpm web:dev          # Astro landing: http://localhost:4321
-pnpm mobile:web       # Expo react-native-web: http://localhost:8081
-cd backend/pipeline && uv sync && uv run scnz-pipeline && uv run pytest
+pnpm test && pnpm harness && pnpm eas:check
+pnpm web:dev          # http://localhost:4321
+pnpm mobile:web       # http://localhost:8081
 ```
 
-Copy `.env.example` → `.env`. Phase 1 needs **no** secrets to run. The mobile app
-loads cameras/corridors/EV POIs from the bundled pipeline artifact
-(`apps/mobile/src/data/static-artifact.json`).
+## REPLACE-ME — you must do these
 
-## 1. Accounts & purchases (human-only)
-- **Apple Developer Program (Individual)** — US$99/yr. Personal name = seller.
-- **Domain** for the privacy-policy URL required by the App Store listing.
-- Expo/EAS account (free); paste `EXPO_TOKEN` into EAS + GitHub Actions secrets.
-- Do **not** create Supabase/RevenueCat/Sentry accounts in Phase 1.
+| # | You | Why | Default we already chose |
+| --- | --- | --- | --- |
+| 1 | Enrol **Apple Developer Program (Individual)** — US$99/yr, your Apple ID | Signing + TestFlight + App Store | Seller name = Samuel Hewitt |
+| 2 | Create a free **Expo** account at https://expo.dev then `pnpm eas:login` | Cloud iOS builds | — |
+| 3 | Host `apps/web` so `/privacy` and `/terms` are public | App Store requires a privacy URL | Preferred host **`speedcamera.nz`**. Free alternative: Cloudflare Pages on this repo (`pnpm --filter @speed-camera-nz/web build` → `apps/web/dist`) and use the `*.pages.dev` URL — then update `PUBLIC_SITE` in `packages/core/src/config.ts` |
+| 4 | `pnpm eas:init` then `pnpm eas:ios:dev` | Link EAS + first on-device build | Bundle id `nz.speedcamera.app`. Sign in to Apple when EAS asks |
+| 5 | (Submit only) Review **phone** in `apps/mobile/store.config.json` and paste listing from `docs/APP_STORE.md` | App Review contact + screenshots | Copy is already drafted |
 
-## 2. Secrets
-Set these in local `.env`, EAS secrets, and GitHub Actions secrets — never commit them:
-`EXPO_TOKEN`, `EAS_PROJECT_ID`, (optional) `SENTRY_DSN`.
-Supabase / RevenueCat keys are Phase-2 only.
+Do **not** create Supabase / RevenueCat / Sentry for v1. Do **not** buy a domain
+if you are willing to ship with a `*.pages.dev` (or similar) URL.
 
-## 3. Build & submit iOS
-For the full step-by-step device/TestFlight runbook (human vs agent tasks), see
-**`docs/IOS_TESTING.md`**. In short:
+## One-command path after Expo + Apple exist
+
 ```bash
-cd apps/mobile
-eas init                                          # link EAS project (sets projectId)
-eas device:create                                 # register your iPhone (dev build)
-eas build --platform ios --profile development    # on-device dev client
-# or, for testers:
-eas build --platform ios --profile production && eas submit --platform ios --profile production
+pnpm eas:login          # once
+pnpm eas:init           # once — prints EAS_PROJECT_ID
+pnpm eas:ios:dev        # development client for your iPhone
+# later:
+pnpm eas:ios:prod && pnpm eas:submit
 ```
-Ship JS fixes post-launch with `eas update` (also how the v1→v1.1 flag flip ships).
 
-## 4. Deploy web + CDN
-- Deploy `apps/web` to Cloudflare Pages / Vercel (free); point your domain at it.
-- Replace placeholder URLs (`privacy@example.nz`, `speedcameranz.example`) with that domain.
-- Publish the pipeline's static artifact + `nz.pmtiles` to a free CDN
-  (Cloudflare R2 / GitHub Releases).
-- Enable the GitHub Actions data-pull cron; glance at rare "pull halted" flags.
+`scripts/eas-first-ios.sh` is what `eas:ios:*` runs. It refuses to proceed
+without `eas whoami` and never enrols or pays on your behalf.
 
-## 5. Turning on the live backend later (Phase 2 / v1.1)
-1. Create a Supabase project.
-2. `supabase db reset` (applies `backend/supabase/migrations/` + `seed.sql`).
-3. Set `SUPABASE_URL` / `SUPABASE_ANON_KEY`.
-4. Set `LIVE_BACKEND_ENABLED=true` and `eas update`.
+## Optional later (not required to start a build)
 
-## Deferred to later phases
-- Android: Play enrolment (US$25), ≥12 testers for 14 days, `eas build --platform android`.
-- RevenueCat Pro IAP, company transfer, UK/AU expansion.
-- Native MapLibre on the iOS dev client (web preview uses the static-artifact map canvas).
+- Custom domain `speedcamera.nz` pointed at the static web export
+- `EXPO_TOKEN` / `EAS_PROJECT_ID` in GitHub Actions for CI builds
+- App Review phone (`+64 …`) before Submit for Review
+- CDN for pipeline artifacts / PMTiles
+- Phase 2: Supabase flag flip, RevenueCat, Android Play

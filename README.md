@@ -55,7 +55,7 @@ Copy `.env.example` → `.env` if you like. Phase 1 needs **no** secrets to run.
 | --- | --- | --- |
 | Web preview (this repo / Cloud Agent) | `pnpm mobile:web` | Driving/Map/Log/Info in a browser |
 | Static web export | `pnpm --filter @speed-camera-nz/mobile web:preview` | Headless smoke of the Metro export |
-| iOS device / TestFlight | `docs/IOS_TESTING.md` | Needs Apple Developer + EAS (human) |
+| iOS device / TestFlight | `pnpm eas:login && pnpm eas:init && pnpm eas:ios:dev` | Needs Apple Developer + Expo login — `docs/SETUP.md` |
 
 iOS/Android simulators: `pnpm --filter @speed-camera-nz/mobile ios` (Xcode / a device).
 
@@ -63,8 +63,9 @@ iOS/Android simulators: `pnpm --filter @speed-camera-nz/mobile ios` (Xcode / a d
 
 | File | What |
 | --- | --- |
-| `docs/PHASE1_STATUS.md` | **Start here** — done vs remaining human steps |
-| `docs/SETUP.md` | Human runbook (accounts, secrets, EAS, CDN, Phase 2 flip) |
+| `docs/SETUP.md` | **Start here** — REPLACE-ME essentials + `pnpm eas:*` |
+| `docs/APP_STORE.md` | App Store Connect listing, privacy nutrition, screenshots |
+| `docs/PHASE1_STATUS.md` | Done vs remaining |
 | `docs/IOS_TESTING.md` | Device / TestFlight track |
 | `docs/ARCHITECTURE.md` | Static-only vs live modes |
 | `docs/DATA_SOURCES.md` | NZTA / Gazette / PMTiles |

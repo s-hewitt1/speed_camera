@@ -1,4 +1,6 @@
-# Terms of Use & Disclaimer (DRAFT — review before hosting)
+# Terms of Use & Disclaimer
+
+**Public URL (REPLACE-ME until hosted):** https://speedcamera.nz/terms
 
 ## Driver aid, not a guarantee
 Speed Camera NZ is a **driver aid**. It does **not** guarantee you will avoid an
@@ -15,8 +17,12 @@ shows a warning rather than a false-precise number. Camera and corridor data
 derive from public NZTA sources and may contain errors or omissions.
 
 ## Liability
-To the extent permitted by law, the operator is not liable for any fines, losses
-or damages arising from use of the app.
+To the extent permitted by the Consumer Guarantees Act 1993 and other applicable
+law, the operator is not liable for any fines, losses or damages arising from
+use of the app beyond what cannot be excluded.
 
 ## Attribution
-Contains data sourced from NZTA under CC BY 4.0. Basemap © OpenStreetMap contributors.
+Contains data sourced from NZTA under CC BY 4.0. Basemap © OpenStreetMap
+contributors.
+
+Operator: Samuel Hewitt. Contact: privacy@speedcamera.nz (REPLACE-ME host).

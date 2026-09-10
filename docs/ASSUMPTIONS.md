@@ -21,6 +21,10 @@ what can run.
   simple to stay portable and to allow a headless web preview.
 - **Navigation** uses lightweight state-based tabs rather than a router library
   to minimise dependencies for Phase 1.
+- **iPhone-only listing** (`ios.supportsTablet: false`) so v1 does not need an
+  iPad screenshot set. Re-enable tablet when you want iPad.
+- **Preferred public host** is `speedcamera.nz` (not purchased here). A free
+  Cloudflare Pages URL satisfies App Store privacy-URL rules.
 - **Map tab (Phase 1 preview):** plots the bundled static artifact on a projected
   NZ canvas with type/EV-connector filters and offline-pack toggles. This is the
   path that works on react-native-web without a tile server. Native

@@ -12,6 +12,24 @@ export const PRODUCT = {
 } as const;
 
 /**
+ * Public website used for App Store privacy/support URLs and in-app legal links.
+ *
+ * REPLACE-ME after the site is live. Preferred custom host is `speedcamera.nz`
+ * (not purchased by the agent). A free Cloudflare Pages `*.pages.dev` URL is
+ * enough for App Store review — a paid domain is optional.
+ */
+export const PUBLIC_SITE = {
+  suggestedHost: "speedcamera.nz",
+  origin: "https://speedcamera.nz",
+  privacyUrl: "https://speedcamera.nz/privacy",
+  termsUrl: "https://speedcamera.nz/terms",
+  supportUrl: "https://speedcamera.nz",
+  privacyEmail: "privacy@speedcamera.nz",
+  /** True until you host the Astro site and confirm the origin. */
+  isPlaceholder: true,
+} as const;
+
+/**
  * Master flag for the live (Supabase) backend. Phase 1 ships static-only,
  * so this defaults to false and the app makes no live backend calls.
  */

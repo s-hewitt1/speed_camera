@@ -3,6 +3,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-na
 import {
   LIVE_BACKEND_ENABLED,
   PRODUCT,
+  PUBLIC_SITE,
   SAFETY_BUFFERS_KMH,
 } from "@speed-camera-nz/core";
 
@@ -121,10 +122,12 @@ export function InfoScreen(): React.JSX.Element {
         <Pressable onPress={resetAllData} style={styles.dangerBtn}>
           <Text style={styles.dangerText}>Delete on-device data & reset</Text>
         </Pressable>
-        <Pressable onPress={() => Linking.openURL("https://speedcameranz.example/privacy")}>
-          <Text style={styles.link}>Privacy policy (host on your domain before store submit)</Text>
+        <Pressable onPress={() => Linking.openURL(PUBLIC_SITE.privacyUrl)}>
+          <Text style={styles.link}>
+            Privacy policy{PUBLIC_SITE.isPlaceholder ? " (REPLACE-ME host — see docs/SETUP.md)" : ""}
+          </Text>
         </Pressable>
-        <Pressable onPress={() => Linking.openURL("https://speedcameranz.example/terms")}>
+        <Pressable onPress={() => Linking.openURL(PUBLIC_SITE.termsUrl)}>
           <Text style={styles.link}>Terms & disclaimer</Text>
         </Pressable>
       </Section>
