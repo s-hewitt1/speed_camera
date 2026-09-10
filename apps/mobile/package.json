@@ -8,8 +8,9 @@
     "start": "expo start",
     "ios": "expo start --ios",
     "android": "expo start --android",
-    "web": "expo start --web",
+    "web": "CI=1 BROWSER=none expo start --web --port 8081 --host lan",
     "web:export": "expo export --platform web --output-dir dist",
+    "web:preview": "expo export --platform web --output-dir dist && python3 -m http.server 8081 --directory dist --bind 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
