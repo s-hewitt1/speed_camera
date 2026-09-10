@@ -93,7 +93,7 @@ const config: ExpoConfig = {
   ],
   extra: {
     liveBackendEnabled: false,
-    publicSiteOrigin: "https://speedcamera.nz",
+    publicSiteOrigin: "https://s-hewitt1.github.io/speed_camera",
     ...(EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {}),
   },
 };

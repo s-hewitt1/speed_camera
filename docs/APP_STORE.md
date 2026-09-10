@@ -1,8 +1,9 @@
 # App Store Connect metadata (Phase 1, iOS)
 
 Paste these into App Store Connect, or push with `eas metadata:push` after
-`pnpm eas:init` (uses `apps/mobile/store.config.json`). Do **not** submit until
-the privacy URL is a live page.
+`pnpm eas:init` (uses `apps/mobile/store.config.json`). The privacy URL is
+GitHub Pages. It goes live after the one-time Settings → Pages → GitHub Actions
+click (`docs/SETUP.md`).
 
 **Bundle ID:** `nz.speedcamera.app`  
 **SKU:** `speed-camera-nz-ios`  
@@ -11,7 +12,10 @@ the privacy URL is a live page.
 **Price:** Free  
 **Devices:** iPhone only (`supportsTablet: false` — no iPad screenshot set)
 
-Suggested public site (REPLACE-ME until hosted): **https://speedcamera.nz**
+**Public site (working):** https://s-hewitt1.github.io/speed_camera/  
+**Privacy (paste this):** https://s-hewitt1.github.io/speed_camera/privacy/  
+**Terms:** https://s-hewitt1.github.io/speed_camera/terms/  
+Later custom domain (optional): `speedcamera.nz`
 
 ## Listing copy
 
@@ -44,10 +48,10 @@ Contains data sourced from NZTA under CC BY 4.0.
 **Keywords** (≤100 characters including commas):
 `speed camera,average speed,NZ,point to point,red light,speedometer,EV charger`
 
-**URLs** (REPLACE-ME host if you do not use speedcamera.nz):
-- Privacy: `https://speedcamera.nz/privacy`
-- Support / marketing: `https://speedcamera.nz`
-- Terms: `https://speedcamera.nz/terms`
+**URLs** (GitHub project Pages — no custom domain required):
+- Privacy: `https://s-hewitt1.github.io/speed_camera/privacy/`
+- Support / marketing: `https://s-hewitt1.github.io/speed_camera/`
+- Terms: `https://s-hewitt1.github.io/speed_camera/terms/`
 
 **Copyright:** 2026 Samuel Hewitt
 

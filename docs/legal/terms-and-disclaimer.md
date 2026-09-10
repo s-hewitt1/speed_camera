@@ -1,6 +1,6 @@
 # Terms of Use & Disclaimer
 
-**Public URL (REPLACE-ME until hosted):** https://speedcamera.nz/terms
+**Public URL:** https://s-hewitt1.github.io/speed_camera/terms/
 
 ## Driver aid, not a guarantee
 Speed Camera NZ is a **driver aid**. It does **not** guarantee you will avoid an
@@ -25,4 +25,4 @@ use of the app beyond what cannot be excluded.
 Contains data sourced from NZTA under CC BY 4.0. Basemap © OpenStreetMap
 contributors.
 
-Operator: Samuel Hewitt. Contact: privacy@speedcamera.nz (REPLACE-ME host).
+Operator: Samuel Hewitt. Contact: samuel.hewitt0@gmail.com.

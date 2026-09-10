@@ -41,6 +41,9 @@ const info = store.apple?.info?.["en-US"];
 if (!info?.title || info.title.length > 30) fail("store.config title missing or >30 chars");
 if (!info?.subtitle || info.subtitle.length > 30) fail("store.config subtitle missing or >30 chars");
 if (!info?.privacyPolicyUrl) fail("store.config privacyPolicyUrl required");
+if (!info.privacyPolicyUrl.startsWith("https://s-hewitt1.github.io/speed_camera/")) {
+  fail("store.config privacyPolicyUrl must be the GitHub Pages privacy URL");
+}
 if (!info?.description || info.description.length < 10) fail("store.config description too short");
 
 const keywordChars = (info.keywords ?? []).join(",");

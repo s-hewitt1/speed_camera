@@ -14,19 +14,23 @@ export const PRODUCT = {
 /**
  * Public website used for App Store privacy/support URLs and in-app legal links.
  *
- * REPLACE-ME after the site is live. Preferred custom host is `speedcamera.nz`
- * (not purchased by the agent). A free Cloudflare Pages `*.pages.dev` URL is
- * enough for App Store review — a paid domain is optional.
+ * Working default = GitHub project Pages (no custom domain, no extra host account):
+ *   https://s-hewitt1.github.io/speed_camera/
+ *
+ * Later custom domain (optional): suggestedHost `speedcamera.nz`.
+ * Do not confuse this product with unrelated third-party camera-map sites.
  */
 export const PUBLIC_SITE = {
   suggestedHost: "speedcamera.nz",
-  origin: "https://speedcamera.nz",
-  privacyUrl: "https://speedcamera.nz/privacy",
-  termsUrl: "https://speedcamera.nz/terms",
-  supportUrl: "https://speedcamera.nz",
-  privacyEmail: "privacy@speedcamera.nz",
-  /** True until you host the Astro site and confirm the origin. */
-  isPlaceholder: true,
+  githubPagesHost: "s-hewitt1.github.io",
+  githubPagesBase: "/speed_camera",
+  origin: "https://s-hewitt1.github.io/speed_camera",
+  privacyUrl: "https://s-hewitt1.github.io/speed_camera/privacy/",
+  termsUrl: "https://s-hewitt1.github.io/speed_camera/terms/",
+  supportUrl: "https://s-hewitt1.github.io/speed_camera/",
+  privacyEmail: "samuel.hewitt0@gmail.com",
+  /** Pages URL is real; the site is live after the one-time GitHub Pages setting. */
+  isPlaceholder: false,
 } as const;
 
 /**

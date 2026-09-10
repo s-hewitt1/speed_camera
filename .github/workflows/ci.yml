@@ -24,6 +24,7 @@ jobs:
       - run: pnpm --filter @speed-camera-nz/core harness
       - run: pnpm --filter @speed-camera-nz/mobile typecheck
       - run: pnpm --filter @speed-camera-nz/web build
+      - run: pnpm web:check-pages
       - run: pnpm eas:check
 
   pipeline:

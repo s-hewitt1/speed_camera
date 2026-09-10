@@ -2,6 +2,13 @@
 
 Running state log for the Phase-1 scaffold. Scores are evidence-based.
 
+## Iteration 4 — GitHub Pages privacy URL (2026-09-10)
+
+Steps: Astro `site` + `base` for `https://s-hewitt1.github.io/speed_camera/`;
+`PUBLIC_SITE` + store metadata point at that host; workflow
+`.github/workflows/pages.yml` (`actions/deploy-pages`). One remaining human
+click: Settings → Pages → GitHub Actions.
+
 ## Iteration 3 — EAS + App Store pack (2026-09-10)
 
 Steps: completed `eas.json` (dev/preview/production/submit), `store.config.json`,
@@ -26,7 +33,7 @@ made Info settings interactive; persisted onboarding; added `pnpm mobile:web` /
 | 7 | Config/legal/docs generated | 9 | Previous files + `docs/PHASE1_STATUS.md`, local-run scripts, environment terminals for web + mobile-web |
 | 8 | No human-only action attempted; boundaries respected | 9 | No accounts/keys created; human steps listed in SETUP + PHASE1_STATUS + IOS_TESTING |
 
-Next (human): Apple Developer + Expo/`eas init` + domain for privacy URL. Next (agent, after device): MapLibre native in the EAS dev client.
+Next (human): Apple Developer + Expo/`eas init` + Settings → Pages → GitHub Actions. Next (agent, after device): MapLibre native in the EAS dev client.
 
 ## Iteration 1 — scaffold + environment
 

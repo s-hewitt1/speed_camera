@@ -1,7 +1,7 @@
 # Privacy Policy
 
-**Public URL (REPLACE-ME until hosted):** https://speedcamera.nz/privacy  
-**Contact (REPLACE-ME host):** privacy@speedcamera.nz
+**Public URL:** https://s-hewitt1.github.io/speed_camera/privacy/  
+**Contact:** samuel.hewitt0@gmail.com
 
 Speed Camera NZ is operated by Samuel Hewitt, an individual sole developer (the
 "operator"), the accountable party under the New Zealand Privacy Act 2020 until
@@ -30,4 +30,4 @@ We log access and, in the event of a notifiable breach, will notify the Privacy
 Commissioner and affected users.
 
 ## Contact
-privacy@speedcamera.nz (REPLACE-ME if you use a different host).
+samuel.hewitt0@gmail.com

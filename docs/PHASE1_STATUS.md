@@ -5,16 +5,20 @@ Last updated: 2026-09-10. Static-only iOS v1.
 ## Automated — done
 
 Monorepo, core engine, pipeline, gated Supabase schema, Astro site, Expo four-tab
-app, EAS profiles + submit stub + `store.config.json`, App Store copy, privacy/
-terms with a marked placeholder host, `pnpm eas:*` one-command path.
+app, EAS profiles + submit stub, App Store copy, GitHub Pages workflow for the
+legal site.
 
-Preferred public host (not purchased): **speedcamera.nz**.
+**Working privacy URL:** https://s-hewitt1.github.io/speed_camera/privacy/  
+(Goes live after Settings → Pages → Source = GitHub Actions.)
 
-## You — five essentials
+Optional later custom host: `speedcamera.nz`.
 
-See the table in `docs/SETUP.md`. Short version: Apple Developer (paid) · Expo
-login (free) · host `/privacy` (custom domain **or** free Pages URL) ·
-`pnpm eas:init` + `pnpm eas:ios:dev` · review phone + screenshots only when
-submitting.
+## You — essentials
+
+1. Apple Developer Program (Individual) — US$99  
+2. Free Expo account + `pnpm eas:login`  
+3. One GitHub click: Settings → Pages → Source = GitHub Actions  
+4. `pnpm eas:init` then `pnpm eas:ios:dev`  
+5. Submit only: review phone + screenshots  
 
 Phase 2 (Supabase, RevenueCat, Android Play) is not a v1 blocker.

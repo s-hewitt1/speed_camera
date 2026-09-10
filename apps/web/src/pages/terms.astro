@@ -6,11 +6,6 @@ import Attribution from "../components/Attribution.astro";
 <Base title="Terms & Disclaimer" description="Speed Camera NZ terms of use and driver-aid disclaimer.">
   <article class="legal">
     <h1>Terms &amp; Disclaimer</h1>
-    {PUBLIC_SITE.isPlaceholder && (
-      <p class="disclaimer">
-        REPLACE-ME host: preferred public URL is {PUBLIC_SITE.termsUrl}.
-      </p>
-    )}
 
     <div class="disclaimer">
       {PRODUCT.displayName} is a <strong>driver aid, not a guarantee</strong>. It does not

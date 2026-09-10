@@ -20,6 +20,7 @@
     "mobile:web": "pnpm --filter @speed-camera-nz/mobile web",
     "mobile:web:preview": "pnpm --filter @speed-camera-nz/mobile web:preview",
     "eas:check": "node scripts/check-eas-config.mjs",
+    "web:check-pages": "node scripts/check-web-pages-paths.mjs",
     "eas:login": "cd apps/mobile && npx --yes eas-cli@16 login",
     "eas:init": "cd apps/mobile && npx --yes eas-cli@16 init",
     "eas:ios:dev": "bash scripts/eas-first-ios.sh development",
