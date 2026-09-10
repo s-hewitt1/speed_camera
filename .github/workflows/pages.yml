@@ -38,12 +38,9 @@ jobs:
       - run: pnpm --filter @speed-camera-nz/core build
       - run: pnpm --filter @speed-camera-nz/web build
       - run: node scripts/check-web-pages-paths.mjs
-      # enablement: true asks the API to create the Pages site if missing.
-      # If the org/repo still blocks that, the remaining click is
-      # Settings → Pages → Source = GitHub Actions (docs/SETUP.md).
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      # Astro already sets site + base. configure-pages cannot create the
+      # Pages site (GITHUB_TOKEN: Resource not accessible by integration).
+      # Remaining human click: Settings → Pages → Source = GitHub Actions.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist

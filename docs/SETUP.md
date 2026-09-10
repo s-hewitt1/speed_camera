@@ -23,14 +23,13 @@ Local web uses the GitHub Pages base path. Open
 | --- | --- | --- | --- |
 | 1 | Enrol **Apple Developer Program (Individual)** — US$99/yr, your Apple ID | Signing + TestFlight + App Store | Seller name = Samuel Hewitt |
 | 2 | Create a free **Expo** account at https://expo.dev then `pnpm eas:login` | Cloud iOS builds | — |
-| 3 | **One GitHub click if the Pages workflow cannot enable itself:** repo **Settings → Pages → Source = GitHub Actions** | Publishes `apps/web` so the privacy URL is live | Privacy URL: `https://s-hewitt1.github.io/speed_camera/privacy/` |
+| 3 | **One GitHub click:** repo **Settings → Pages → Source = GitHub Actions** | GitHub rejected the workflow token (`Resource not accessible by integration`). This click creates the Pages site | Privacy URL: `https://s-hewitt1.github.io/speed_camera/privacy/` |
 | 4 | `pnpm eas:init` then `pnpm eas:ios:dev` | Link EAS + first on-device build | Bundle id `nz.speedcamera.app`. Sign in to Apple when EAS asks |
 | 5 | (Submit only) Review **phone** in `apps/mobile/store.config.json` and paste listing from `docs/APP_STORE.md` | App Review contact + screenshots | Copy is already drafted |
 
-`.github/workflows/pages.yml` requests Pages enablement on deploy. This agent
-cannot flip Settings from here. If the workflow still errors with “Pages
-site … Not Found”, do that one Settings click. Until Pages is on, App Store
-review cannot load the privacy URL.
+We pushed the deploy workflow and asked `configure-pages` to create the site.
+GitHub blocked that API for the Actions token. Flip **Settings → Pages →
+Source = GitHub Actions** once. Until that click, the privacy URL is not live.
 
 Do **not** create Supabase / RevenueCat / Sentry for v1. Do **not** buy a
 domain for v1 — GitHub Pages is the working public host.
