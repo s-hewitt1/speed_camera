@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { MATAKANA_CORRIDOR } from "@speed-camera-nz/core";
+import { MATAKANA_CORRIDOR, parseStaticArtifact } from "@speed-camera-nz/core";
 import { buildDrivingView } from "./drivingModel.js";
+import artifact from "../data/static-artifact.json";
 
 describe("driving view-model", () => {
   it("shows speedometer only when not in a zone", () => {
@@ -8,6 +9,7 @@ describe("driving view-model", () => {
     expect(v.inZone).toBe(false);
     expect(v.currentSpeedKmh).toBe(52);
     expect(v.result).toBeNull();
+    expect(v.nearby).toEqual([]);
   });
 
   it("coaches EASE OFF with a voice cue inside a zone", () => {
@@ -22,6 +24,7 @@ describe("driving view-model", () => {
     expect(v.statusColor).toBe("#fbbf24");
     expect(v.voiceCue).toContain("Ease off");
     expect(v.avgLabel).toMatch(/km\/h$/);
+    expect(v.remainingLabel).toMatch(/km/);
   });
 
   it("surfaces the honest 'joined late' message", () => {
@@ -33,5 +36,21 @@ describe("driving view-model", () => {
     });
     expect(v.statusLabel).toBe("—");
     expect(v.message).toContain("before tracking started");
+  });
+
+  it("lists nearby static assets from the bundled artifact", () => {
+    const parsed = parseStaticArtifact(artifact);
+    const v = buildDrivingView({
+      currentSpeedKmh: 80,
+      corridor: MATAKANA_CORRIDOR,
+      sample: { tSec: 60, distanceM: 1500, speedMps: 22, horizontalAccuracyM: 6 },
+      assets: parsed.assets,
+      driverPosition: MATAKANA_CORRIDOR.entry,
+      driverBearingDeg: 1,
+      alertDistanceM: 2000,
+      directionFilter: false,
+    });
+    expect(v.nearby.length).toBeGreaterThan(0);
+    expect(v.nearby.some((a) => /average speed/i.test(a.message))).toBe(true);
   });
 });

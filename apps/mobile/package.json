@@ -8,22 +8,27 @@
     "start": "expo start",
     "ios": "expo start --ios",
     "android": "expo start --android",
-    "web": "expo start --web",
+    "web": "CI=1 BROWSER=none expo start --web --port 8081 --host lan",
     "web:export": "expo export --platform web --output-dir dist",
+    "web:preview": "expo export --platform web --output-dir dist && python3 -m http.server 8081 --directory dist --bind 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eas-build-pre-install": "corepack enable && cd ../.. && pnpm install --frozen-lockfile",
+    "eas-build-post-install": "cd ../.. && pnpm --filter @speed-camera-nz/core build"
   },
   "dependencies": {
     "@babel/runtime": "^7.25.0",
     "@expo/metro-runtime": "~4.0.1",
     "@speed-camera-nz/core": "workspace:*",
     "expo": "~52.0.0",
+    "expo-dev-client": "~5.0.20",
     "expo-location": "~18.0.5",
     "expo-speech": "~13.0.1",
+    "expo-splash-screen": "~0.29.24",
     "expo-status-bar": "~2.0.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-native": "0.76.6",
+    "react-native": "0.76.9",
     "react-native-web": "~0.19.13"
   },
   "devDependencies": {

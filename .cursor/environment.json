@@ -5,6 +5,10 @@
     {
       "name": "web",
       "command": "pnpm --filter @speed-camera-nz/web dev"
+    },
+    {
+      "name": "mobile-web",
+      "command": "pnpm --filter @speed-camera-nz/mobile web"
     }
   ]
 }

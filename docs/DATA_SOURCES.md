@@ -21,6 +21,10 @@ pipeline converts them to WGS84 and validates they land inside NZ bounds.
 
 The live HTTP source adapters are a Phase-2 swap-in behind `sources.py`.
 
+The Expo app bundles a copy of `backend/pipeline/artifacts/assets.json` at
+`apps/mobile/src/data/static-artifact.json` so Driving/Map work offline with no
+CDN. After changing fixtures, re-run the pipeline and copy the JSON across.
+
 ## Defensive ETL (`backend/pipeline`)
 
 1. Fetch each source into staging.

@@ -12,6 +12,28 @@ export const PRODUCT = {
 } as const;
 
 /**
+ * Public website used for App Store privacy/support URLs and in-app legal links.
+ *
+ * Working default = GitHub project Pages (no custom domain, no extra host account):
+ *   https://s-hewitt1.github.io/speed_camera/
+ *
+ * Later custom domain (optional): suggestedHost `speedcamera.nz`.
+ * Do not confuse this product with unrelated third-party camera-map sites.
+ */
+export const PUBLIC_SITE = {
+  suggestedHost: "speedcamera.nz",
+  githubPagesHost: "s-hewitt1.github.io",
+  githubPagesBase: "/speed_camera",
+  origin: "https://s-hewitt1.github.io/speed_camera",
+  privacyUrl: "https://s-hewitt1.github.io/speed_camera/privacy/",
+  termsUrl: "https://s-hewitt1.github.io/speed_camera/terms/",
+  supportUrl: "https://s-hewitt1.github.io/speed_camera/",
+  privacyEmail: "samuel.hewitt0@gmail.com",
+  /** Pages URL is real; the site is live after the one-time GitHub Pages setting. */
+  isPlaceholder: false,
+} as const;
+
+/**
  * Master flag for the live (Supabase) backend. Phase 1 ships static-only,
  * so this defaults to false and the app makes no live backend calls.
  */

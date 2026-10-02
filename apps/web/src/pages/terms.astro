@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { PRODUCT } from "@speed-camera-nz/core";
+import { PRODUCT, PUBLIC_SITE } from "@speed-camera-nz/core";
 import Attribution from "../components/Attribution.astro";
 ---
 <Base title="Terms & Disclaimer" description="Speed Camera NZ terms of use and driver-aid disclaimer.">
@@ -20,8 +20,16 @@ import Attribution from "../components/Attribution.astro";
       warning rather than a precise number.
     </p>
 
+    <h2>Liability</h2>
+    <p>
+      To the extent permitted by the Consumer Guarantees Act 1993 and other applicable
+      law, the operator is not liable for fines, losses or damages arising from use of
+      the app beyond what cannot be excluded.
+    </p>
+
     <h2>Data sources</h2>
     <p>Camera and corridor data derive from public NZTA sources. Errors or omissions may occur.</p>
     <Attribution />
+    <p>Operator: {PRODUCT.operatorLegalName}. Contact: {PUBLIC_SITE.privacyEmail}.</p>
   </article>
 </Base>

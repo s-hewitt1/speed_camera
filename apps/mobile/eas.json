@@ -1,27 +1,66 @@
 {
   "cli": {
-    "version": ">= 12.0.0",
-    "appVersionSource": "remote"
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote",
+    "promptToConfigurePushNotifications": false
   },
   "build": {
+    "base": {
+      "node": "22.14.0",
+      "pnpm": "10.33.3",
+      "corepack": true,
+      "credentialsSource": "remote",
+      "ios": {
+        "resourceClass": "medium"
+      },
+      "env": {
+        "LIVE_BACKEND_ENABLED": "false"
+      }
+    },
     "development": {
+      "extends": "base",
       "developmentClient": true,
       "distribution": "internal",
-      "ios": { "simulator": true }
+      "channel": "development",
+      "environment": "development",
+      "ios": {
+        "simulator": false
+      }
+    },
+    "simulator": {
+      "extends": "base",
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development",
+      "ios": {
+        "simulator": true
+      }
     },
     "preview": {
+      "extends": "base",
       "distribution": "internal",
-      "ios": { "simulator": false }
+      "channel": "preview",
+      "environment": "preview",
+      "ios": {
+        "simulator": false
+      }
     },
     "production": {
+      "extends": "base",
       "autoIncrement": true,
-      "ios": {}
+      "distribution": "store",
+      "channel": "production",
+      "environment": "production"
     }
   },
   "submit": {
     "production": {
       "ios": {
-        "//": "appleId / ascAppId / appleTeamId are provided via EAS secrets — see docs/SETUP.md"
+        "language": "en-US",
+        "appName": "Speed Camera NZ",
+        "sku": "speed-camera-nz-ios",
+        "bundleIdentifier": "nz.speedcamera.app",
+        "metadataPath": "./store.config.json"
       }
     }
   }

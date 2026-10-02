@@ -16,7 +16,17 @@
     "test:core": "pnpm --filter @speed-camera-nz/core test",
     "harness": "pnpm --filter @speed-camera-nz/core harness",
     "web:dev": "pnpm --filter @speed-camera-nz/web dev",
-    "web:build": "pnpm --filter @speed-camera-nz/web build"
+    "web:build": "pnpm --filter @speed-camera-nz/web build",
+    "mobile:web": "pnpm --filter @speed-camera-nz/mobile web",
+    "mobile:web:preview": "pnpm --filter @speed-camera-nz/mobile web:preview",
+    "eas:check": "node scripts/check-eas-config.mjs",
+    "web:check-pages": "node scripts/check-web-pages-paths.mjs",
+    "eas:login": "cd apps/mobile && npx --yes eas-cli@16 login",
+    "eas:init": "cd apps/mobile && npx --yes eas-cli@16 init",
+    "eas:ios:dev": "bash scripts/eas-first-ios.sh development",
+    "eas:ios:preview": "bash scripts/eas-first-ios.sh preview",
+    "eas:ios:prod": "bash scripts/eas-first-ios.sh production",
+    "eas:submit": "cd apps/mobile && npx --yes eas-cli@16 submit --platform ios --profile production"
   },
   "devDependencies": {
     "typescript": "5.6.3"

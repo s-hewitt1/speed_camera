@@ -6,7 +6,8 @@ plus every fixed and red-light camera in NZ and EV chargers on a self-hosted map
 
 **Phase 1 = shippable static-only v1, iOS-first.** The app runs with no backend
 connection (`LIVE_BACKEND_ENABLED=false`); crowd reporting and the live Supabase
-layer are Phase 2. See `docs/project_plan/` for the full spec.
+layer are Phase 2. See `docs/project_plan/` for the full spec and
+`docs/PHASE1_STATUS.md` for **done vs human-only** launch steps.
 
 ## Monorepo layout
 
@@ -36,7 +37,8 @@ pnpm install
 pnpm --filter @speed-camera-nz/core build   # build shared core first
 pnpm test                                    # core + mobile view-model tests
 pnpm --filter @speed-camera-nz/core harness  # replay harness (canned GPS traces)
-pnpm --filter @speed-camera-nz/web dev       # landing site at http://localhost:4321
+pnpm web:dev                                 # landing site at http://localhost:4321
+pnpm mobile:web                              # Expo app (react-native-web) at http://localhost:8081
 
 # Data pipeline
 cd backend/pipeline && uv sync && uv run scnz-pipeline && uv run pytest
@@ -45,14 +47,30 @@ cd backend/pipeline && uv sync && uv run scnz-pipeline && uv run pytest
 backend/supabase/scripts/validate_migrations.sh
 ```
 
+Copy `.env.example` → `.env` if you like. Phase 1 needs **no** secrets to run.
+
 ## Run the mobile app
 
-- iOS/Android: `pnpm --filter @speed-camera-nz/mobile ios` (requires Xcode / a device — see `docs/SETUP.md`).
-- Web preview (headless): `pnpm --filter @speed-camera-nz/mobile web:export` then serve `apps/mobile/dist`.
+| How | Command | When |
+| --- | --- | --- |
+| Web preview (this repo / Cloud Agent) | `pnpm mobile:web` | Driving/Map/Log/Info in a browser |
+| Static web export | `pnpm --filter @speed-camera-nz/mobile web:preview` | Headless smoke of the Metro export |
+| iOS device / TestFlight | `pnpm eas:login && pnpm eas:init && pnpm eas:ios:dev` | Needs Apple Developer + Expo login — `docs/SETUP.md` |
+
+iOS/Android simulators: `pnpm --filter @speed-camera-nz/mobile ios` (Xcode / a device).
 
 ## Docs
 
-`docs/SETUP.md` (human runbook), `docs/ARCHITECTURE.md`, `docs/DATA_SOURCES.md`,
-`docs/ASSUMPTIONS.md`, `docs/BUILD_LOG.md`, and legal drafts in `docs/legal/`.
+| File | What |
+| --- | --- |
+| `docs/SETUP.md` | **Start here** — REPLACE-ME essentials + `pnpm eas:*` |
+| `docs/APP_STORE.md` | App Store Connect listing, privacy nutrition, screenshots |
+| `docs/PHASE1_STATUS.md` | Done vs remaining |
+| `docs/IOS_TESTING.md` | Device / TestFlight track |
+| `docs/ARCHITECTURE.md` | Static-only vs live modes |
+| `docs/DATA_SOURCES.md` | NZTA / Gazette / PMTiles |
+| `docs/ASSUMPTIONS.md` | Scaffold decisions |
+| `docs/BUILD_LOG.md` | Loop-agent evidence log |
+| `docs/legal/` | Privacy, terms, store listing drafts |
 
 MIT licensed. Contains data sourced from NZTA under CC BY 4.0.

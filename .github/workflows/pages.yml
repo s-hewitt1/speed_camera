@@ -1,0 +1,57 @@
+# Deploy the Astro landing + privacy/terms to GitHub project Pages.
+# Live URL: https://s-hewitt1.github.io/speed_camera/
+#
+# Tries to create the Pages site via configure-pages enablement: true.
+# If that API still 404s, the remaining human click is
+# Settings → Pages → Source = GitHub Actions.
+
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main, cursor/phase-1-close-gaps-36f0]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Astro site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @speed-camera-nz/core build
+      - run: pnpm --filter @speed-camera-nz/web build
+      - run: node scripts/check-web-pages-paths.mjs
+      # Astro already sets site + base. configure-pages cannot create the
+      # Pages site (GITHUB_TOKEN: Resource not accessible by integration).
+      # Remaining human click: Settings → Pages → Source = GitHub Actions.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    name: Deploy Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
