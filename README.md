@@ -51,19 +51,24 @@ Copy `.env.example` → `.env` if you like. Phase 1 needs **no** secrets to run.
 
 ## Run the mobile app
 
+The Expo app is on **SDK 54** so it can open in the App Store version of Expo Go.
+
 | How | Command | When |
 | --- | --- | --- |
+| Expo Go on a physical iPhone | `pnpm install && pnpm build` then `cd apps/mobile && npx expo start --go` (add `--tunnel` if not on the same Wi-Fi), then scan the QR code | Free, no Apple Developer account — `docs/EXPO_GO.md` |
 | Web preview (this repo / Cloud Agent) | `pnpm mobile:web` | Driving/Map/Log/Info in a browser |
 | Static web export | `pnpm --filter @speed-camera-nz/mobile web:preview` | Headless smoke of the Metro export |
 | iOS device / TestFlight | `pnpm eas:login && pnpm eas:init && pnpm eas:ios:dev` | Needs Apple Developer + Expo login — `docs/SETUP.md` |
 
-iOS/Android simulators: `pnpm --filter @speed-camera-nz/mobile ios` (Xcode / a device).
+`expo-dev-client` stays installed for EAS development builds, so pass `--go`
+when you want Expo Go. iOS/Android simulators: `pnpm --filter @speed-camera-nz/mobile ios` (Xcode / a device).
 
 ## Docs
 
 | File | What |
 | --- | --- |
 | `docs/SETUP.md` | **Start here** — REPLACE-ME essentials + `pnpm eas:*` |
+| `docs/EXPO_GO.md` | Open the app on an iPhone with Expo Go (SDK 54) |
 | `docs/APP_STORE.md` | App Store Connect listing, privacy nutrition, screenshots |
 | `docs/PHASE1_STATUS.md` | Done vs remaining |
 | `docs/IOS_TESTING.md` | Device / TestFlight track |

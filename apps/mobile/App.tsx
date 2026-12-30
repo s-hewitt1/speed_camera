@@ -1,5 +1,6 @@
 import React from "react";
-import { Platform, Pressable, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 
 import { DrivingScreen } from "./src/screens/DrivingScreen";
@@ -71,9 +72,11 @@ function Shell(): React.JSX.Element {
 
 export default function App(): React.JSX.Element {
   return (
-    <AppStateProvider>
-      <Shell />
-    </AppStateProvider>
+    <SafeAreaProvider>
+      <AppStateProvider>
+        <Shell />
+      </AppStateProvider>
+    </SafeAreaProvider>
   );
 }
 
